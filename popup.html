@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KTE Interactive Lab</title><link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <div class="brand">
+      <div class="symbol"><span></span><span></span><span></span></div>
+      <div><div class="overline" data-t="unit">KNOWLEDGE TRANSLATION UNIT</div><h1>KTE <b>Interactive Lab</b></h1></div>
+    </div>
+    <button id="lang" class="lang">فارسی</button>
+  </header>
+  <div class="tagline" data-t="tagline">Explore evidence. Understand health. Make informed choices.</div>
+
+  <nav class="tabs" aria-label="Tools">
+    <button class="tab active" data-tab="bmi"><span>◉</span><small data-t="tabBmi">BMI</small></button>
+    <button class="tab" data-tab="evidence"><span>⌁</span><small data-t="tabEvidence">Evidence</small></button>
+    <button class="tab" data-tab="literacy"><span>◇</span><small data-t="tabLiteracy">Literacy</small></button>
+    <button class="tab" data-tab="eco"><span>♧</span><small data-t="tabEco">Eco-health</small></button>
+  </nav>
+
+  <section class="panel active" id="panel-bmi">
+    <div class="section-head"><div><div class="kicker" data-t="module01">MODULE 01</div><h2 data-t="bmiTitle">BMI Explorer</h2></div><span class="chip" data-t="interactive">INTERACTIVE</span></div>
+    <p class="muted" data-t="bmiIntro">Explore how height and weight relate to adult BMI categories.</p>
+    <div class="two">
+      <label class="control"><span data-t="heightCm">Height (cm)</span><strong id="heightOut">170 cm</strong><input id="height" type="range" min="130" max="210" value="170"></label>
+      <label class="control"><span data-t="weightKg">Weight (kg)</span><strong id="weightOut">70 kg</strong><input id="weight" type="range" min="35" max="160" value="70"></label>
+    </div>
+    <div class="bmi-result">
+      <div><div class="kicker" data-t="yourBmi">YOUR BMI</div><div class="big-number" id="bmiNum">24.2</div><div id="bmiCategory" class="status good">Healthy weight</div></div>
+      <div class="dial"><svg viewBox="0 0 140 90" role="img" aria-label="BMI indicator"><path d="M15 75 A55 55 0 0 1 125 75" fill="none" stroke="#293941" stroke-width="12" stroke-linecap="round"/><path id="dialArc" d="M15 75 A55 55 0 0 1 125 75" fill="none" stroke="#57c3a5" stroke-width="12" stroke-linecap="round" stroke-dasharray="173" stroke-dashoffset="80"/><circle id="dialDot" cx="70" cy="20" r="5" fill="#f2c879"/></svg><div class="dial-caption" data-t="adultScale">Adult BMI scale</div></div>
+    </div>
+    <div class="scale"><div class="scale-bar"><i></i><i></i><i></i><i></i></div><div class="scale-labels"><span>&lt;18.5</span><span>18.5–24.9</span><span>25–29.9</span><span>≥30</span></div></div>
+    <div class="insight"><b data-t="healthyRange">Healthy-weight range at this height</b><strong id="range">53.5–72.0 kg</strong></div>
+    <div class="recommend"><b data-t="learningNote">Learning note</b><p id="bmiAdvice">BMI is a screening measure, not a diagnosis. It does not directly measure body fat.</p></div>
+    <p class="footnote" data-t="bmiCaution">Adult categories are intended for ages 20+. Different assessment methods are needed for children and pregnancy.</p>
+  </section>
+
+  <section class="panel" id="panel-evidence">
+    <div class="section-head"><div><div class="kicker" data-t="module02">MODULE 02</div><h2 data-t="evidenceTitle">Evidence Explorer</h2></div><span class="chip" data-t="interactive">INTERACTIVE</span></div>
+    <p class="muted" data-t="evidenceIntro">Select a study design to explore what it can—and cannot—tell you.</p>
+    <label class="select-label" for="study" data-t="studyDesign">Study design</label>
+    <select id="study">
+      <option value="systematic" data-t="systematic">Systematic review / meta-analysis</option>
+      <option value="rct" data-t="rct">Randomized controlled trial</option>
+      <option value="cohort" data-t="cohort">Cohort study</option>
+      <option value="casecontrol" data-t="casecontrol">Case-control study</option>
+      <option value="cross" data-t="cross">Cross-sectional study</option>
+      <option value="case" data-t="case">Case report / case series</option>
+      <option value="expert" data-t="expert">Expert opinion / mechanism</option>
+    </select>
+    <div class="evidence-card">
+      <div class="evidence-top"><span class="kicker" data-t="position">GENERAL EVIDENCE POSITION</span><span id="evidenceRank" class="rank">01 / 07</span></div>
+      <h3 id="studyName">Systematic review / meta-analysis</h3>
+      <div class="ladder" id="ladder">
+        <div data-level="systematic">01 <span>Systematic reviews</span></div><div data-level="rct">02 <span>Randomized trials</span></div><div data-level="cohort">03 <span>Cohort studies</span></div><div data-level="casecontrol">04 <span>Case-control</span></div><div data-level="cross">05 <span>Cross-sectional</span></div><div data-level="case">06 <span>Case reports</span></div><div data-level="expert">07 <span>Expert opinion</span></div>
+      </div>
+      <div class="evidence-copy"><b data-t="whatItCan">What it can help answer</b><p id="canAnswer"></p><b data-t="watchOut">Interpretation cautions</b><p id="caution"></p></div>
+    </div>
+    <div class="recommend"><b data-t="keyPrinciple">Key principle</b><p data-t="evidenceCaution">Evidence hierarchies are context-dependent. Study quality, bias, consistency, precision and relevance matter; a design label alone does not establish certainty.</p></div>
+  </section>
+
+  <section class="panel" id="panel-literacy">
+    <div class="section-head"><div><div class="kicker" data-t="module03">MODULE 03</div><h2 data-t="literacyTitle">Health Literacy Trainer</h2></div><span class="chip" data-t="practice">PRACTICE</span></div>
+    <p class="muted" data-t="literacyIntro">Try a short real-world scenario. Choose the most appropriate response.</p>
+    <div class="scenario"><div class="kicker" data-t="scenario">SCENARIO 01 · ONLINE HEALTH CLAIM</div><h3 data-t="scenarioText">A social post says: “This herbal drink prevents cancer in everyone.” What should you do first?</h3></div>
+    <div id="answers" class="answers">
+      <button class="answer" data-answer="a"><span>A</span><label data-t="answerA">Share it because it sounds natural.</label></button>
+      <button class="answer" data-answer="b"><span>B</span><label data-t="answerB">Check reliable sources and look for evidence supporting the specific claim.</label></button>
+      <button class="answer" data-answer="c"><span>C</span><label data-t="answerC">Assume it is true if many people liked the post.</label></button>
+    </div>
+    <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+    <button id="nextQuestion" class="secondary-btn" data-t="tryAgain" hidden>Try again</button>
+    <div class="recommend"><b data-t="skillTip">Skill to practise</b><p data-t="literacyTip">Check who produced the information, when it was published, what evidence supports it, and whether the claim is stronger than the evidence.</p></div>
+  </section>
+
+  <section class="panel" id="panel-eco">
+    <div class="section-head"><div><div class="kicker" data-t="module04">MODULE 04</div><h2 data-t="ecoTitle">Eco-Health Simulator</h2></div><span class="chip" data-t="scenarioChip">SCENARIO</span></div>
+    <p class="muted" data-t="ecoIntro">Explore how everyday choices change a simple illustrative household footprint score.</p>
+    <label class="control eco-control"><span data-t="carTrips">Car trips per week (short local trips)</span><strong id="carOut">5</strong><input id="car" type="range" min="0" max="20" value="5"></label>
+    <label class="control eco-control"><span data-t="singleUse">Single-use plastic items per day</span><strong id="plasticOut">5</strong><input id="plastic" type="range" min="0" max="20" value="5"></label>
+    <label class="control eco-control"><span data-t="meatMeals">Meat-centred meals per week</span><strong id="meatOut">5</strong><input id="meat" type="range" min="0" max="21" value="5"></label>
+    <div class="eco-score"><div><div class="kicker" data-t="scenarioScore">SCENARIO SCORE</div><div class="big-number"><span id="ecoNum">35</span><small>/100</small></div></div><div class="score-ring" id="scoreRing"><span data-t="illustrative">Illustrative</span></div></div>
+    <div class="recommend"><b data-t="ecoIdeas">Possible actions to explore</b><ul id="ecoAdvice"></ul></div>
+    <p class="footnote" data-t="ecoCaution">This is an educational scenario score, not a validated carbon footprint or health-risk estimate. It does not quantify actual emissions or individual health outcomes.</p>
+  </section>
+
+  <footer><span>KTE INTERACTIVE LAB</span><span data-t="footer">Knowledge Translation Unit · Faculty of Medical Sciences · TMU</span></footer>
+</main>
+<script src="popup.js"></script>
+</body></html>

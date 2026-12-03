@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "KTE Interactive Lab",
+  "version": "1.0.0",
+  "description": "A bilingual interactive knowledge translation and health learning toolkit.",
+  "action": {
+    "default_title": "KTE Interactive Lab",
+    "default_popup": "popup.html"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
