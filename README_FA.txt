@@ -34,3 +34,7 @@ popup.js
 icons/icon16.png
 icons/icon48.png
 icons/icon128.png
+
+سازنده و پشتیبانی
+ساخته و توسعه‌یافته توسط Dr. Fzarei، با حمایت مرکز پژوهش و سبک زندگی دانشگاه تربیت مدرس.
+تماس: f.zarei@modares.ac.ir
